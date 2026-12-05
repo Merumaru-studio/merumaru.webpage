@@ -2,54 +2,56 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>merumaru - Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>merumaru - Contact</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="marulogo1.ico" type="image/x-icon">
 </head>
 <body>
 <div id="container">
     <div id="header">
         <h1>C<span class="bounce">o</span>ntact</h1>
     </div>
-    
+
     <div id="nav">
         <a href="index.html">Home</a>
-        <a href="vision.html">Vision</a>
-        <a href="tech.html">Tech Stuff</a>
-        <a href="toilet.html">Toilet Thoughts</a>
-        <a href="forum.html">Forum</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="here">Contact</a>
     </div>
 
     <div id="content">
-        <h2>Drop Us A Line!</h2>
-        <p>Want to talk about 3D animation, dual Xeon processors, or just say hi? Fill out the form below or shoot us an email directly at <a href="mailto:studio@merumaru.local">studio@merumaru.local</a>.</p>
+        <h2>Drop Me A Line!</h2>
+        <p>Want to talk about animation, games, a project, or just say hi? Fill out the form below or email me directly at
+        <a href="mailto:contact@merumaru.com">contact@merumaru.com</a>.</p>
 
         <form action="mailto:contact@merumaru.com" method="post" enctype="text/plain">
             <fieldset style="border: 2px solid #333; padding: 15px; background-color: #1a1a1a;">
                 <legend style="color: #ffcc00; font-weight: bold; padding: 0 5px;">Send a Message</legend>
-                
+
                 <table style="width: 100%; border: none;">
                     <tr>
                         <td style="width: 25%; text-align: right; padding-right: 10px;"><strong>Name:</strong></td>
-                        <td><input type="text" name="Name" size="30" style="background-color: #222; color: #fff; border: 1px solid #555;"></td>
+                        <td><input type="text" name="Name" size="30" style="background-color: #222; color: #fff; border: 1px solid #555; max-width:100%;"></td>
                     </tr>
                     <tr>
                         <td style="text-align: right; padding-right: 10px;"><strong>Email:</strong></td>
-                        <td><input type="text" name="Email" size="30" style="background-color: #222; color: #fff; border: 1px solid #555;"></td>
+                        <td><input type="text" name="Email" size="30" style="background-color: #222; color: #fff; border: 1px solid #555; max-width:100%;"></td>
                     </tr>
                     <tr>
                         <td style="text-align: right; padding-right: 10px;"><strong>Subject:</strong></td>
                         <td>
                             <select name="Subject" style="background-color: #222; color: #fff; border: 1px solid #555;">
                                 <option value="General Inquiry">General Inquiry</option>
-                                <option value="Project Doggo">Project Doggo</option>
-                                <option value="Hardware Talk">Hardware Talk</option>
+                                <option value="Work / Collaboration">Work / Collaboration</option>
+                                <option value="Graduation Project">Graduation Project</option>
                                 <option value="Just saying hi">Just saying hi</option>
                             </select>
                         </td>
                     </tr>
                     <tr>
                         <td style="text-align: right; padding-right: 10px; vertical-align: top;"><strong>Message:</strong></td>
-                        <td><textarea name="Message" rows="6" cols="45" style="background-color: #222; color: #fff; border: 1px solid #555; font-family: 'Trebuchet MS', sans-serif;"></textarea></td>
+                        <td><textarea name="Message" rows="6" cols="45" style="background-color: #222; color: #fff; border: 1px solid #555; font-family: 'Trebuchet MS', sans-serif; max-width:100%;"></textarea></td>
                     </tr>
                     <tr>
                         <td>&nbsp;</td>
@@ -62,14 +64,28 @@
             </fieldset>
         </form>
 
-        <p style="text-align: center; margin-top: 30px; font-size: 11px; color: #777;">
+        <p style="text-align: center; margin-top: 20px; font-size: 11px; color: #777;">
             <em>Note: Clicking submit will open your default email client.</em>
         </p>
+
+        <h2>Find me elsewhere</h2>
+        <div class="link-row">
+            <a class="btn" href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">YouTube</a>
+            <a class="btn" href="https://www.artstation.com/malte_stoepke" target="_blank" rel="noopener">ArtStation</a>
+            <a class="btn" href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
+        </div>
     </div>
-    
+
     <div id="footer">
-        <p><a href="contact.html">Contact Us</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
-        <p>&copy; 2026 merumaru animation. Best viewed in 800x600 resolution.</p>
+        <p><a href="contact.html">Contact</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p>
+            <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">YouTube</a> |
+            <a href="https://www.artstation.com/malte_stoepke" target="_blank" rel="noopener">ArtStation</a> |
+            <a href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p>You are visitor number: <span class="hit-counter">001337</span></p>
+        <p>&copy; 2026 merumaru &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
     </div>
 </div>
 </body>
+</html>

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>merumaru - Home</title>
     <link rel="stylesheet" href="style.css">
-    
     <link rel="icon" href="marulogo1.ico" type="image/x-icon">
 </head>
 <body>
@@ -12,55 +12,92 @@
     <div id="header">
         <h1>mer<span class="bounce">u</span>maru</h1>
     </div>
-    
+
     <div id="nav">
-        <a href="index.html">Home</a>
-        <a href="animations.html">Animations</a>
-        <a href="vision.html">Vision</a>
-        <a href="tech.html">Tech Stuff</a>
-        <a href="toilet.html">Toilet Thoughts</a>
-        <a href="forum.html">Forum</a>
+        <a href="index.html" class="here">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
     </div>
 
-    <marquee scrollamount="3">Welcome to the merumaru project website! || Current Project: DOGGO || Pre-Production Phase Active...</marquee>
+    <marquee scrollamount="3">Welcome to merumaru! || portfolio &amp; one-person studio of Malte || final year CMGT @ Hanze UAS || next stop: NAIST, Japan ||</marquee>
 
     <div id="content">
-        <div class="ai-policy">
-            <h2>Our Strict No-AI Policy</h2>
+        <h2>Welcome to merumaru!</h2>
+        <p>
+            My name is Malte, and this is where I share my work, my life and my projects.
+            Think of it as a mix of portfolio and studio website.
+        </p>
+        <p>
+            I am currently in my final year of <strong>CMGT at Hanze UAS</strong> and expect to graduate in July 2027.
+            After that, I am planning to continue my studies in Japan at <strong>NAIST</strong>.
+            If you are interested in that journey, feel free to check out the <a href="blog.html">Blog</a> section.
+        </p>
+
+        <div class="support-box">
+            <h2>Support my graduation project</h2>
             <p>
-                We have a strict policy against AI use in any part of our creative production pipeline. 
-                We believe using AI is destroying creativity in every way. 
-                We are not building rockets or doing science, and we learned grammar in school. 
-                Therefore we don't want, and will not use, AI. 
+                If you want to support my latest project, the one I am going to graduate with,
+                feel free to visit my GoFundMe page or share it :) I appreciate all the help I can get!
             </p>
-            <p><strong>Everything you will see is purely made by us!</strong></p>
+            <!-- TODO: put the GoFundMe link in href below -->
+            <a class="btn gold" id="gofundme-link" href="#" target="_blank" rel="noopener">&#9829; Support on GoFundMe</a>
         </div>
 
-        <h2>Welcome to the Studio</h2>
-        <p>
-            Welcome to the project website. This is where we document building
-            a small animation production environment from the ground up.
-        </p>
-        <p>
-            The main project right now is a short film (codename: <strong>Doggo</strong>),
-            created using Autodesk Maya.
-        </p>
+        <h2>The Project</h2>
+        <div class="video-frame">
+            <!-- TODO: replace this placeholder with the project video, e.g.
+                 <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Project video" allowfullscreen></iframe> -->
+            <div class="placeholder-screen">[ project video coming soon ]</div>
+        </div>
+        <div class="retro-box">
+            <h3>The problem</h3>
+            <!-- TODO: short problem description -->
+            <p>A short description of the problem this project tackles will go here.</p>
+        </div>
 
-        <h2>Project Timeline</h2>
-        <ul>
-            <li><strong>Start of Pre-Production:</strong> -</li>
-            <li><strong>Start of Production:</strong> -</li>
-            <li><strong>Release Date:</strong> June 2027</li>
-        </ul>
+        <h2>Latest animations</h2>
+        <div id="mini-reel"></div>
+        <div class="link-row"><a class="btn" href="animations.html">See all animations &raquo;</a></div>
 
-        <p>See you soon!</p>
+        <div class="ai-policy">
+            <h2>No-AI Policy</h2>
+            <p>
+                I don't use AI anywhere in my creative pipeline. Everything you see here is made by hand,
+                frame by frame and pixel by pixel.
+            </p>
+            <p><strong>Everything you will see is made by me!</strong></p>
+        </div>
     </div>
-    
+
     <div id="footer">
-        <p><a href="contact.html">Contact Us</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p><a href="contact.html">Contact</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p>
+            <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">YouTube</a> |
+            <a href="https://www.artstation.com/malte_stoepke" target="_blank" rel="noopener">ArtStation</a> |
+            <a href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
+        </p>
         <p>You are visitor number: <span class="hit-counter">001337</span></p>
-        <p>&copy; 2026 merumaru animation. Best viewed in 800x600 resolution.</p>
+        <p>&copy; 2026 merumaru &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
     </div>
 </div>
+<script src="videos.js"></script>
+<script>
+loadMerumaruVideos(function (list) {
+    var box = document.getElementById("mini-reel");
+    box.innerHTML = "";
+    list.slice(0, 4).forEach(function (v) {
+        var a = document.createElement("a");
+        a.href = "https://www.youtube.com/shorts/" + v.id;
+        a.target = "_blank"; a.rel = "noopener";
+        var img = document.createElement("img");
+        img.src = "https://i.ytimg.com/vi/" + v.id + "/oar2.jpg";
+        img.onerror = function () { this.onerror = null; this.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; };
+        img.alt = cleanTitle(v.title); img.loading = "lazy";
+        var s = document.createElement("span"); s.textContent = cleanTitle(v.title);
+        a.appendChild(img); a.appendChild(s); box.appendChild(a);
+    });
+});
+</script>
 </body>
 </html>

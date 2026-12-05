@@ -1,0 +1,268 @@
+/* merumaru - 2005 Edition */
+body {
+    background-color: #050510; /* Deep night sky */
+    background-image: radial-gradient(circle at 50% 0%, #1a2a40 0%, #050510 70%);
+    color: #e0e0e0;
+    font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+    margin: 0;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+#container {
+    width: 800px;
+    margin: 0 auto;
+    background-color: #111111;
+    border: 2px solid #333;
+    border-radius: 8px; /* Slight rounding for that early Mac OS X / XP feel */
+    box-shadow: 0px 0px 20px rgba(0, 162, 255, 0.2);
+}
+
+#header {
+    background-color: #000;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 3px solid #005588;
+    position: relative;
+}
+
+#header h1 {
+    margin: 0;
+    font-size: 52px;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #005588;
+    letter-spacing: 3px;
+}
+
+/* The bouncing 'i' or letter animation */
+.bounce {
+    display: inline-block;
+    animation: bounce 1.5s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+    color: #ffcc00; /* Pixar Yellow accent */
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1, 1) translateY(0); }
+    10% { transform: scale(1.1, 0.9) translateY(0); }
+    30% { transform: scale(0.9, 1.1) translateY(-35px); }
+    50% { transform: scale(1.05, 0.95) translateY(0); }
+    57% { transform: scale(1, 1) translateY(-7px); }
+    64% { transform: scale(1, 1) translateY(0); }
+}
+
+#nav {
+    background-color: #222;
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #444;
+}
+
+#nav a {
+    color: #ffffff;
+    margin: 0 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 12px;
+    background-color: #005588;
+    border: 2px outset #0077bb; /* Classic 2000s 3D button */
+}
+
+#nav a:active {
+    border: 2px inset #0077bb; /* Button press effect */
+}
+
+#nav a:hover {
+    background-color: #0077bb;
+    color: #ffcc00;
+}
+
+marquee {
+    background-color: #002244;
+    color: #00ccff;
+    padding: 3px;
+    font-family: monospace;
+    font-size: 11px;
+    border-bottom: 1px dashed #005588;
+}
+
+#content {
+    padding: 30px;
+    line-height: 1.6em;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVQIW2NkYGD4z8DAwMgAI0AMDA4LA/4D5zMAAAAASUVORK5CYII='); /* Subtle scanline texture */
+}
+
+h2, h3 {
+    color: #00ccff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.ai-policy {
+    background-color: #330000;
+    border: 2px solid #ff3333;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.ai-policy h2 {
+    color: #ff5555;
+    border: none;
+    margin-top: 0;
+}
+
+/* Retro Table Styles for Tech & Forum */
+table.retro-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #1a1a1a;
+}
+
+table.retro-table th {
+    background-color: #004466;
+    color: white;
+    padding: 8px;
+    border: 1px solid #444;
+    text-align: left;
+}
+
+table.retro-table td {
+    padding: 8px;
+    border: 1px solid #333;
+}
+
+#footer {
+    background-color: #111;
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    border-top: 2px solid #333;
+}
+
+#footer a {
+    color: #00ccff;
+}
+
+.hit-counter {
+    font-family: "Courier New", Courier, monospace;
+    background: #000;
+    color: #0f0;
+    padding: 2px 5px;
+    border: 1px inset #555;
+    letter-spacing: 2px;
+}
+
+/* ---------- portfolio additions (keeps the 2005 look) ---------- */
+a { color: #00ccff; }
+a:hover { color: #ffcc00; }
+
+#subnav {
+    background-color: #181818;
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    font-size: 12px;
+}
+#subnav a {
+    color: #ffcc00;
+    margin: 0 4px;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 2px 10px;
+    border: 1px solid #444;
+    background: #111;
+}
+#subnav a:hover, #subnav a.here { border-color: #ffcc00; background: #222; }
+#nav a.here { background-color: #0077bb; color: #ffcc00; }
+
+.retro-box {
+    background-color: #1a1a1a;
+    border: 2px solid #333;
+    padding: 15px;
+    margin: 20px 0;
+}
+.retro-box h2, .retro-box h3 { margin-top: 0; }
+
+.support-box {
+    background-color: #2a2200;
+    border: 2px solid #ffcc00;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: center;
+}
+.support-box h2 { color: #ffcc00; border: none; margin-top: 0; }
+
+.btn {
+    display: inline-block;
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 5px 14px;
+    background-color: #005588;
+    border: 2px outset #0077bb;
+    white-space: nowrap;
+    margin: 4px;
+}
+.btn:hover { background-color: #0077bb; color: #ffcc00 !important; }
+.btn:active { border-style: inset; }
+.btn.gold { background-color: #886600; border-color: #bb9900; }
+.btn.gold:hover { background-color: #aa8800; }
+
+.video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 2px outset #0077bb;
+    padding: 4px;
+}
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.placeholder-screen {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #00ccff; font-family: "Courier New", monospace; font-size: 12px;
+    background: repeating-linear-gradient(to bottom, #050510 0 2px, #0a1424 2px 4px);
+}
+
+.link-row { text-align: center; margin: 10px 0; }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 15px; }
+.card {
+    display: block;
+    background: #1a1a1a;
+    border: 2px outset #0077bb;
+    padding: 15px;
+    text-decoration: none;
+    color: #e0e0e0;
+    transition: transform .25s cubic-bezier(.28,.84,.42,1), border-color .2s ease;
+}
+.card:hover { transform: translateY(-4px); border-color: #ffcc00; color: #e0e0e0; }
+.card b { color: #ffcc00; font-size: 16px; display: block; margin-bottom: 4px; }
+.card small { color: #888; }
+
+/* blog */
+.post { margin-bottom: 10px; }
+.post h3 { margin-bottom: 0; }
+.post .date { font-family: "Courier New", monospace; font-size: 11px; color: #777; margin-top: 4px; }
+.post-sep { border: 1px dashed #333; margin: 25px 0; }
+blockquote { border-left: 3px solid #005588; margin: 15px 0; padding: 5px 15px; color: #bbb; background: #161616; }
+
+/* small reel strip on the home page */
+#mini-reel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#mini-reel a { display: block; border: 2px outset #0077bb; background: #000; padding: 3px; text-decoration: none; }
+#mini-reel a:hover { border-color: #ffcc00; }
+#mini-reel img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; }
+#mini-reel span { display: block; font-size: 10px; color: #e0e0e0; padding: 4px 2px 1px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 840px) {
+    #container { width: auto; margin: 0 10px; }
+    #header h1 { font-size: 38px; }
+    #nav a { display: inline-block; margin: 3px 2px; }
+    #content { padding: 18px; }
+    .card-grid { grid-template-columns: 1fr; }
+    #mini-reel { grid-template-columns: repeat(2, 1fr); }
+}

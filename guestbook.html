@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>merumaru - Guestbook</title>
     <link rel="stylesheet" href="style.css">
-    
+    <link rel="icon" href="marulogo1.ico" type="image/x-icon">
     <style>
         #HCB_comment_box { color: #e0e0e0; font-family: "Trebuchet MS", Verdana, sans-serif; }
         #HCB_comment_box a { color: #00ccff; text-decoration: none; }
@@ -27,26 +28,25 @@
         #HCB_comment_box input[type="submit"]:active { border: 2px inset #0077bb; }
         .hcb-comment-tb a { visibility: hidden; } 
         .hcb-comment { border-bottom: 1px dashed #444; padding: 10px 0; margin-bottom: 10px; }
-    </style>
+        </style>
 </head>
 <body>
 <div id="container">
     <div id="header">
         <h1>G<span class="bounce">u</span>estbook</h1>
     </div>
-    
+
     <div id="nav">
         <a href="index.html">Home</a>
-        <a href="vision.html">Vision</a>
-        <a href="tech.html">Tech Stuff</a>
-        <a href="toilet.html">Toilet Thoughts</a>
-        <a href="forum.html">Forum</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
     </div>
 
     <div id="content">
-        <h2>Sign Our Guestbook!</h2>
-        <p>Leave a mark! Tell us where you are visiting from, what you think of Project Doggo, or just leave an old-school ASCII art drawing. <strong>No links or spam allowed.</strong></p>
-        
+        <h2>Sign My Guestbook!</h2>
+        <p>Leave a mark! Tell me where you are visiting from, what you think of my work, or just leave an old-school ASCII art drawing. <strong>No links or spam allowed.</strong></p>
+
         <hr style="border: 1px solid #333; margin: 20px 0;">
 
         <div id="HCB_comment_box">Loading Guestbook...</div>
@@ -84,12 +84,17 @@
                 }
             });
         </script>
-
     </div>
-    
+
     <div id="footer">
-        <p><a href="contact.html">Contact Us</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
-        <p>&copy; 2026 merumaru animation. Best viewed in 800x600 resolution.</p>
+        <p><a href="contact.html">Contact</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p>
+            <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">YouTube</a> |
+            <a href="https://www.artstation.com/malte_stoepke" target="_blank" rel="noopener">ArtStation</a> |
+            <a href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
+        </p>
+        <p>You are visitor number: <span class="hit-counter">001337</span></p>
+        <p>&copy; 2026 merumaru &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
     </div>
 </div>
 </body>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>merumaru - Animations</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="marulogo1.ico" type="image/x-icon">
@@ -38,7 +39,7 @@
         background-color:#005588; border:2px outset #0077bb; white-space:nowrap; }
     #channel-box a:hover { background-color:#0077bb; color:#ffcc00; }
     #channel-box a:active { border:2px inset #0077bb; }
-    @media (max-width: 840px) { #container { width:auto; margin:0 10px; } #reel { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width: 840px) { #reel { grid-template-columns:repeat(2,1fr); } }
     </style>
 </head>
 <body>
@@ -49,11 +50,15 @@
 
     <div id="nav">
         <a href="index.html">Home</a>
-        <a href="vision.html">Vision</a>
-        <a href="animations.html">Animations</a>
-        <a href="tech.html">Tech Stuff</a>
-        <a href="toilet.html">Toilet Thoughts</a>
-        <a href="forum.html">Forum</a>
+        <a href="projects.html" class="here">Projects</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div id="subnav">
+        <a href="projects.html">Overview</a>
+        <a href="animations.html" class="here">Animations</a>
+        <a href="games.html">Games</a>
     </div>
 
     <marquee scrollamount="3" id="ticker">Loading the reel from the merumaru channel... || all frames drawn by human hands ||</marquee>
@@ -64,8 +69,8 @@
             <span id="feed-status">[ connecting to feed... ]</span>
         </div>
         <p style="color:#aaa;">
-            Everything below is animated by hand, frame by frame, by us. No AI.
-            Pulled live from the merumaru channel &mdash; muted and looping, click any panel to watch it big.
+            Everything below is animated by hand by me. No AI.
+            Every upload from my channel shows up here on its own &mdash; muted and looping, click any panel to watch it big.
         </p>
 
         <div id="reel"></div>
@@ -73,25 +78,25 @@
         <div id="channel-box">
             <div>
                 <b>More on the channel</b>
-                <small>New shorts appear here on their own, straight from the uploads feed.</small>
+                <small>New shorts appear here automatically, straight from the uploads feed.</small>
             </div>
             <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">@merumaru-animation</a>
         </div>
     </div>
 
     <div id="footer">
-        <p><a href="contact.html">Contact Us</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p><a href="contact.html">Contact</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p>
+            <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">YouTube</a> |
+            <a href="https://www.artstation.com/malte_stoepke" target="_blank" rel="noopener">ArtStation</a> |
+            <a href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
+        </p>
         <p>Animations served: <span class="hit-counter" id="counter">000000</span></p>
-        <p>&copy; 2026 merumaru animation. Best viewed in 800x600 resolution.</p>
+        <p>&copy; 2026 merumaru &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
     </div>
 </div>
-
+<script src="videos.js"></script>
 <script>
-/* Fallback list: add a video ID here and it shows up even if the feed is down. */
-var SEED = ["LVyPRqDBpHg", "8JgQ9bPoKiI", "Uey3Jq0jvU4", "61YHY-bGfRM"];
-var CHANNEL_ID = "UCIuk8h-RNk9g_8J-X0Mp1vA";
-var MAX = 12;
-
 function embedUrl(id) {
     return "https://www.youtube-nocookie.com/embed/" + id +
         "?autoplay=1&mute=1&loop=1&playlist=" + id +
@@ -101,73 +106,36 @@ function embedUrl(id) {
 function render(items) {
     var reel = document.getElementById("reel");
     reel.innerHTML = "";
-    items.slice(0, MAX).forEach(function (v, i) {
+    items.forEach(function (v, i) {
+        var title = cleanTitle(v.title);
         var card = document.createElement("div");
         card.className = "reel-card";
         card.innerHTML =
             '<div class="reel-screen">' +
-                '<iframe src="' + embedUrl(v.id) + '" title="' + v.title.replace(/"/g, "&quot;") + '" ' +
+                '<iframe src="' + embedUrl(v.id) + '" loading="lazy" ' +
                     'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen frameborder="0"></iframe>' +
                 '<div class="scanlines"></div>' +
                 '<a class="reel-watch" href="https://www.youtube.com/shorts/' + v.id + '" target="_blank" rel="noopener"><span>watch &#9654;</span></a>' +
             '</div>' +
             '<div class="reel-title"></div>' +
             '<div class="reel-meta"></div>';
-        card.querySelector(".reel-title").textContent = v.title;
-        card.querySelector(".reel-meta").textContent = (v.date || "merumaru") + "  \u00b7  no." + String(i + 1).padStart(2, "0");
+        card.querySelector("iframe").title = title;
+        card.querySelector(".reel-title").textContent = title;
+        card.querySelector(".reel-meta").textContent = (v.date ? v.date.slice(0, 10) : "merumaru") + "  \u00b7  no." + String(items.length - i).padStart(2, "0");
         reel.appendChild(card);
     });
     document.getElementById("counter").textContent = String(items.length).padStart(6, "0");
-    document.getElementById("ticker").innerHTML = "now playing: " +
-        items.slice(0, MAX).map(function (v) { return v.title; }).join("  ||  ") +
+    document.getElementById("ticker").textContent = "now playing: " +
+        items.map(function (v) { return cleanTitle(v.title); }).join("  ||  ") +
         "  ||  all frames drawn by human hands  ||  ";
 }
 
-function parseFeed(xml) {
-    var doc = new DOMParser().parseFromString(xml, "text/xml");
-    var entries = doc.getElementsByTagName("entry");
-    var out = [];
-    for (var i = 0; i < entries.length; i++) {
-        var e = entries[i];
-        var idEl = e.getElementsByTagName("yt:videoId")[0] || e.getElementsByTagName("videoId")[0];
-        if (!idEl) continue;
-        var t = e.getElementsByTagName("title")[0];
-        var p = e.getElementsByTagName("published")[0];
-        out.push({
-            id: idEl.textContent.trim(),
-            title: t ? t.textContent.trim() : "untitled",
-            date: p ? p.textContent.slice(0, 10) : ""
-        });
-    }
-    return out;
-}
-
-async function loadFeed() {
-    var feed = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID;
-    var proxies = [
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(feed),
-        "https://corsproxy.io/?" + encodeURIComponent(feed),
-        "https://r.jina.ai/" + feed
-    ];
-    for (var i = 0; i < proxies.length; i++) {
-        try {
-            var res = await fetch(proxies[i]);
-            if (!res.ok) continue;
-            var items = parseFeed(await res.text());
-            if (items.length) {
-                render(items);
-                document.getElementById("feed-status").textContent = "[ feed live \u2014 " + items.length + " uploads ]";
-                return;
-            }
-        } catch (err) { /* try next proxy */ }
-    }
-    document.getElementById("feed-status").textContent = "[ feed offline \u2014 showing saved list ]";
-}
-
-render(SEED.map(function (id, i) {
-    return { id: id, title: "animation " + String(i + 1).padStart(2, "0"), date: "" };
-}));
-loadFeed();
+var lastCount = -1;
+loadMerumaruVideos(function (list, source) {
+    if (list.length !== lastCount) { render(list); lastCount = list.length; }
+    document.getElementById("feed-status").textContent =
+        "[ " + list.length + " uploads" + (source === "live" ? " \u2014 feed live" : "") + " ]";
+});
 </script>
 </body>
 </html>
