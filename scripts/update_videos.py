@@ -1,8 +1,5 @@
-"""Merge the latest uploads from the merumaru YouTube channel into videos.json.
-
-The channel's RSS feed only lists the newest 15 uploads, so this script never
-removes anything: every video it has ever seen stays in videos.json.
-"""
+"""Adds new uploads from the channel feed to videos.json. Never removes old ones
+(the feed only has the newest 15)."""
 import json
 import pathlib
 import urllib.request

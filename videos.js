@@ -1,10 +1,4 @@
-/* merumaru video loader
- * 1. videos.json  - kept up to date by the GitHub Action (.github/workflows/update-videos.yml).
- *                   It only ever ADDS videos, so older uploads never drop off.
- * 2. live feed    - the channel's RSS feed, checked in the browser so a brand-new upload
- *                   shows up even before the Action has run.
- * Both lists are merged by video id, newest first.
- */
+// videos.json (updated by the video bot) merged with the live channel feed, newest first
 var MERUMARU_CHANNEL_ID = "UCIuk8h-RNk9g_8J-X0Mp1vA";
 
 function cleanTitle(t) {
@@ -67,7 +61,7 @@ async function loadLiveVideos() {
     return [];
 }
 
-/* onUpdate(list, source) is called once with the saved list and again if the live feed adds anything. */
+// onUpdate(list, source): once with the saved list, again if the live feed has more
 async function loadMerumaruVideos(onUpdate) {
     var saved = mergeVideos(await loadSavedVideos(), []);
     onUpdate(saved, "saved");

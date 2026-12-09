@@ -10,25 +10,25 @@
         #HCB_comment_box { color: #e0e0e0; font-family: "Trebuchet MS", Verdana, sans-serif; }
         #HCB_comment_box a { color: #00ccff; text-decoration: none; }
         #HCB_comment_box a:hover { text-decoration: underline; }
-        #HCB_comment_box textarea, #HCB_comment_box input[type="text"] { 
-            background-color: #222; 
-            color: #fff; 
-            border: 1px inset #555; 
+        #HCB_comment_box textarea, #HCB_comment_box input[type="text"] {
+            background-color: #222;
+            color: #fff;
+            border: 1px inset #555;
             font-family: "Trebuchet MS", sans-serif;
             width: 100%;
         }
         #HCB_comment_box input[type="submit"] {
-            background-color: #005588; 
-            color: white; 
-            border: 2px outset #0077bb; 
-            cursor: pointer; 
+            background-color: #005588;
+            color: white;
+            border: 2px outset #0077bb;
+            cursor: pointer;
             padding: 5px 15px;
             font-weight: bold;
         }
         #HCB_comment_box input[type="submit"]:active { border: 2px inset #0077bb; }
-        .hcb-comment-tb a { visibility: hidden; } 
+        .hcb-comment-tb a { visibility: hidden; }
         .hcb-comment { border-bottom: 1px dashed #444; padding: 10px 0; margin-bottom: 10px; }
-        </style>
+    </style>
 </head>
 <body>
 <div id="container">
@@ -39,7 +39,9 @@
     <div id="nav">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
+        <a href="downloads.html">Downloads</a>
         <a href="blog.html">Blog</a>
+        <a href="forum.html">Forum</a>
         <a href="contact.html">Contact</a>
     </div>
 
@@ -50,52 +52,48 @@
         <hr style="border: 1px solid #333; margin: 20px 0;">
 
         <div id="HCB_comment_box">Loading Guestbook...</div>
-        <script type="text/javascript" id="hcb"> 
-            if(!window.hcb_user){ hcb_user={}; } 
-            
-            // THE FIX: We force a simple, static page ID so it never breaks on local file paths
-            hcb_user.PAGE = "merumaru-guestbook-main"; 
-
-            (function(){
-                var s=document.createElement("script"), l=hcb_user.PAGE, h="https://www.htmlcommentbox.com";
-                s.setAttribute("type","text/javascript");
-                
-                // This is your exact personal widget code
-                s.setAttribute("src", h+"/jread?page="+encodeURIComponent(l).replace("+","%2B")+"&mod=%241%24wq1rdBcg%24UW81SLxEkqi9E%2F.MMJzj90"+"&opts=16798&num=10&ts=1772799385332");
-                
-                if (typeof s!="undefined") document.getElementsByTagName("head")[0].appendChild(s);
+        <p id="link-note" style="display:none;color:#ff5555;">Links are turned off in the guestbook to keep the bots away.</p>
+        <script id="hcb">
+            if (!window.hcb_user) { hcb_user = {}; }
+            hcb_user.PAGE = "merumaru-guestbook-main"; // fixed id so the same book shows on merumaru.com and the mirror
+            (function () {
+                var s = document.createElement("script"), l = hcb_user.PAGE, h = "https://www.htmlcommentbox.com";
+                s.src = h + "/jread?page=" + encodeURIComponent(l).replace("+", "%2B") + "&mod=%241%24wq1rdBcg%24UW81SLxEkqi9E%2F.MMJzj90" + "&opts=16798&num=10&ts=1772799385332";
+                document.head.appendChild(s);
             })();
         </script>
-        <script type="text/javascript">
-            // Listen to the entire document for any typing input
-            document.addEventListener('input', function(e) {
-                
-                // Check if the element being typed into is a text area
-                if (e.target && e.target.tagName.toLowerCase() === 'textarea') {
-                    
-                    // A stricter regex that catches http, https, www, and raw .com/.net type formats
-                    const urlPattern = /(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/[^\s]*)/gi;
-                    
-                    if (urlPattern.test(e.target.value)) {
-                        // Strip the link instantly
-                        e.target.value = e.target.value.replace(urlPattern, '[LINKS NOT ALLOWED]');
-                        alert("Hold up! To keep the bots away, links are disabled in our guestbook.");
-                    }
+        <script>
+            // no links in entries
+            var urlPattern = /(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/[^\s]*)/gi;
+            document.addEventListener("input", function (e) {
+                if (e.target && e.target.tagName === "TEXTAREA" && urlPattern.test(e.target.value)) {
+                    urlPattern.lastIndex = 0;
+                    e.target.value = e.target.value.replace(urlPattern, "[no links]");
+                    document.getElementById("link-note").style.display = "block";
                 }
+                urlPattern.lastIndex = 0;
             });
         </script>
     </div>
 
     <div id="footer">
-        <p><a href="contact.html">Contact</a> | <a href="guestbook.html">Sign the Guestbook</a></p>
+        <p><a href="contact.html">Contact</a> | <a href="guestbook.html">Sign the Guestbook</a> | <a href="forum.html">Forum</a> | <a href="downloads.html">Downloads</a></p>
         <p>
             <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">YouTube</a> |
             <a href="https://www.artstation.com/malte_stoepke" target="_blank" rel="noopener">ArtStation</a> |
             <a href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
         </p>
-        <p>You are visitor number: <span class="hit-counter">001337</span></p>
+        <div class="buttons88">
+            <a class="b88 a" href="https://merumaru.com/">merumaru<br>studio</a>
+            <span class="b88 c">NO AI ART<br>IN HERE</span>
+            <span class="b88 b">MAYA 7 +<br>RENDERMAN</span>
+            <a class="b88 e" href="https://maru-animation.neocities.org/">also on<br>NEOCITIES</a>
+            <span class="b88 d">best viewed<br>800 x 600</span>
+        </div>
+        <p>You are visitor number: <span class="hit-counter" data-live>000000</span></p>
         <p>&copy; 2026 merumaru &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
     </div>
 </div>
+<script src="site.js"></script>
 </body>
 </html>
