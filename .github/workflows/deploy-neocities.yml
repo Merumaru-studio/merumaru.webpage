@@ -1,0 +1,43 @@
+name: Mirror to Neocities
+
+# Mirrors the site to Neocities. merumaru.com stays the main address:
+# every page on the mirror gets a canonical link pointing back to merumaru.com.
+
+on:
+  push:
+    branches: [main]
+  # The video bot's commits don't trigger "push", so also deploy after it runs.
+  workflow_run:
+    workflows: ["Update video list"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: neocities
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp *.html *.css *.js *.json *.ico _site/ 2>/dev/null || true
+          # Point search engines at merumaru.com, not the mirror
+          for f in _site/*.html; do
+            page=$(basename "$f")
+            [ "$page" = "index.html" ] && url="https://merumaru.com/" || url="https://merumaru.com/$page"
+            sed -i "0,/<\/head>/s|</head>|    <link rel=\"canonical\" href=\"$url\">\n</head>|" "$f"
+          done
+          ls -la _site
+
+      - uses: bcomnes/deploy-to-neocities@v3
+        with:
+          api_key: ${{ secrets.NEOCITIES_API_TOKEN }}
+          dist_dir: _site
+          cleanup: true
