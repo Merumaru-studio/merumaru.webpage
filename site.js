@@ -1,7 +1,7 @@
 // merumaru site script: visitor stats, hit counter, cursor sparkles
 
 // GoatCounter code, e.g. "merumaru" for merumaru.goatcounter.com
-var GOATCOUNTER = "";
+var GOATCOUNTER = "merumaru";
 
 (function () {
     var path = location.pathname.replace(/index\.html$/, "") || "/";
