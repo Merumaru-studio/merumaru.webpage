@@ -17,15 +17,11 @@
   z-index:0;
   pointer-events:none;
 }
-#cat-buddy video{
+#cat-buddy img{
   display:block;
   width:100%;
   height:auto;
   image-rendering:pixelated;
-  /* the dark-version clip is a white cat on a black bg:
-     'screen' makes the black fully transparent, leaving just
-     the white outline floating on the page. */
-  mix-blend-mode:screen;
 }
 /* make sure page content sits above the cat */
 #container{position:relative; z-index:1;}
@@ -37,10 +33,7 @@
 </head>
 <body>
 <div id="cat-buddy" aria-hidden="true">
-  <video autoplay loop muted playsinline>
-    <source src="cat-idle-dark.mp4" type="video/mp4">
-    <source src="cat-idle.webm" type="video/webm">
-  </video>
+  <img src="cat-idle-alpha.webp" alt="">
 </div>
 <div id="container">
 <div id="header">
