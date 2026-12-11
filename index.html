@@ -7,22 +7,14 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="marulogo1.ico" type="image/x-icon">
 <style>
-/* --- Bobby random pop-up (lands only on dark areas, incl. title) --- */
-.bobby-pop{
-  position:absolute; width:90px; pointer-events:none; z-index:5;
-  opacity:0; transition:opacity .4s ease; image-rendering:pixelated;
-}
-@media (prefers-reduced-motion: reduce){ .bobby-pop{display:none;} }
-/* --- background cat buddy (fixed corner) --- */
-#cat-buddy{ position:fixed; right:20px; bottom:20px; width:170px; max-width:30vw; z-index:0; pointer-events:none; }
-#cat-buddy img{ display:block; width:100%; height:auto; image-rendering:pixelated; }
-@media (prefers-reduced-motion: reduce){ #cat-buddy{display:none;} }
+/* --- merumaru critters: periodic sprites in the header and side margins --- */
+.critter{ position:absolute; pointer-events:none; z-index:6; opacity:0;
+  transition:opacity .5s ease; image-rendering:pixelated; }
+.critter.show{ opacity:.95; }
+@media (prefers-reduced-motion: reduce){ .critter{ display:none !important; } }
 </style>
 </head>
 <body>
-<div id="cat-buddy" aria-hidden="true">
-  <img src="cat-idle-alpha.webp" alt="">
-</div>
 <div id="container">
 <div id="header">
 <h1>mer<span class="bounce">u</span>maru</h1>
@@ -124,44 +116,55 @@ a.appendChild(img); a.appendChild(s); box.appendChild(a);
 </script>
 <script src="site.js"></script>
 <script>
-/* Bobby pops up on random dark spots every few seconds */
+/* merumaru critters: cat + bobby pop up in the title header, and in the
+   page side-margins on wide screens. Works on every page (targets #header). */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SRC="bobby-blob.webp", SHOW=2600, GAP_MIN=3500, GAP_MAX=8000, SIZE=90;
-  function darkAt(x,y){
-    var el=document.elementFromPoint(x,y);
-    while(el){
-      var m=getComputedStyle(el).backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
-      if(m && (m[4]===undefined || +m[4]>0.3)){
-        return (0.299*+m[1]+0.587*+m[2]+0.114*+m[3]) < 70;
-      }
-      el=el.parentElement;
-    }
-    return true;
+  var SPRITES = [
+    { src:"cat-idle-alpha.webp", w:70 },
+    { src:"bobby-blob.webp",     w:60 }
+  ];
+  var SHOW=2600, GAP_MIN=2500, GAP_MAX=5000, MARGIN_MIN=140; // px of side space needed
+
+  function place(sp, box){
+    var img=document.createElement('img');
+    img.src=sp.src+'?r='+Math.random();   // restart the loop each time
+    img.className='critter'; img.alt=''; img.style.width=sp.w+'px';
+    img.style.left=(box.x - sp.w/2)+'px';
+    img.style.top =(box.y - sp.w/2)+'px';
+    document.body.appendChild(img);
+    requestAnimationFrame(function(){ img.classList.add('show'); });
+    setTimeout(function(){ img.classList.remove('show');
+      setTimeout(function(){ img.remove(); }, 550); }, SHOW);
   }
-  function spot(){
-    var h=SIZE/2+10;
-    for(var i=0;i<25;i++){
-      var x=h+Math.random()*(innerWidth-2*h), y=h+Math.random()*(innerHeight-2*h);
-      if(darkAt(x,y)&&darkAt(x-h+5,y)&&darkAt(x+h-5,y)&&darkAt(x,y-h+5)&&darkAt(x,y+h-5))
-        return {x:x,y:y};
+
+  // pick a target zone: the header, or a side margin if wide enough
+  function pickZone(){
+    var h=document.getElementById('header'); if(!h) return null;
+    var hr=h.getBoundingClientRect();
+    var zones=[];
+    // header interior (leave room so the sprite stays inside)
+    zones.push({ x: scrollX + hr.left + 40 + Math.random()*(hr.width-80),
+                 y: scrollY + hr.top  + 20 + Math.random()*(Math.max(10,hr.height-40)) });
+    // side margins beside the centered container
+    var c=document.getElementById('container');
+    if(c){ var cr=c.getBoundingClientRect();
+      var leftM=cr.left, rightM=innerWidth-cr.right;
+      if(leftM>=MARGIN_MIN)  zones.push({ x: scrollX + leftM/2,
+                 y: scrollY + 80 + Math.random()*(innerHeight-200) });
+      if(rightM>=MARGIN_MIN) zones.push({ x: scrollX + cr.right + rightM/2,
+                 y: scrollY + 80 + Math.random()*(innerHeight-200) });
     }
-    return null;
+    return zones[Math.floor(Math.random()*zones.length)];
   }
-  function pop(){
-    var p=spot();
-    if(p){
-      var img=document.createElement('img');
-      img.src=SRC+'?r='+Math.random(); img.className='bobby-pop'; img.alt='';
-      img.style.left=(p.x+scrollX-SIZE/2)+'px';
-      img.style.top =(p.y+scrollY-SIZE/2)+'px';
-      document.body.appendChild(img);
-      requestAnimationFrame(function(){ img.style.opacity=.9; });
-      setTimeout(function(){ img.style.opacity=0; setTimeout(function(){img.remove();},450); }, SHOW);
-    }
-    setTimeout(pop, GAP_MIN+Math.random()*(GAP_MAX-GAP_MIN));
+
+  function tick(){
+    var sp=SPRITES[Math.floor(Math.random()*SPRITES.length)];
+    var z=pickZone();
+    if(z) place(sp, z);
+    setTimeout(tick, GAP_MIN + Math.random()*(GAP_MAX-GAP_MIN));
   }
-  setTimeout(pop, 1500);
+  setTimeout(tick, 1200);
 })();
 </script>
 </body>
