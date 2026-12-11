@@ -13,9 +13,16 @@
   opacity:0; transition:opacity .4s ease; image-rendering:pixelated;
 }
 @media (prefers-reduced-motion: reduce){ .bobby-pop{display:none;} }
+/* --- background cat buddy (fixed corner) --- */
+#cat-buddy{ position:fixed; right:20px; bottom:20px; width:170px; max-width:30vw; z-index:0; pointer-events:none; }
+#cat-buddy img{ display:block; width:100%; height:auto; image-rendering:pixelated; }
+@media (prefers-reduced-motion: reduce){ #cat-buddy{display:none;} }
 </style>
 </head>
 <body>
+<div id="cat-buddy" aria-hidden="true">
+  <img src="cat-idle-alpha.webp" alt="">
+</div>
 <div id="container">
 <div id="header">
 <h1>mer<span class="bounce">u</span>maru</h1>
@@ -120,7 +127,7 @@ a.appendChild(img); a.appendChild(s); box.appendChild(a);
 /* Bobby pops up on random dark spots every few seconds */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SRC="bobby.webp", SHOW=2600, GAP_MIN=3500, GAP_MAX=8000, SIZE=90;
+  var SRC="bobby-blob.webp", SHOW=2600, GAP_MIN=3500, GAP_MAX=8000, SIZE=90;
   function darkAt(x,y){
     var el=document.elementFromPoint(x,y);
     while(el){
