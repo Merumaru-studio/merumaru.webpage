@@ -7,34 +7,15 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="marulogo1.ico" type="image/x-icon">
 <style>
-/* --- background cat buddy --- */
-#cat-buddy{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  width:170px;
-  max-width:30vw;
-  z-index:0;
-  pointer-events:none;
+/* --- Bobby random pop-up (lands only on dark areas, incl. title) --- */
+.bobby-pop{
+  position:absolute; width:90px; pointer-events:none; z-index:5;
+  opacity:0; transition:opacity .4s ease; image-rendering:pixelated;
 }
-#cat-buddy img{
-  display:block;
-  width:100%;
-  height:auto;
-  image-rendering:pixelated;
-}
-/* make sure page content sits above the cat */
-#container{position:relative; z-index:1;}
-/* be polite to visitors who prefer less motion */
-@media (prefers-reduced-motion: reduce){
-  #cat-buddy{display:none;}
-}
+@media (prefers-reduced-motion: reduce){ .bobby-pop{display:none;} }
 </style>
 </head>
 <body>
-<div id="cat-buddy" aria-hidden="true">
-  <img src="cat-idle-alpha.webp" alt="">
-</div>
 <div id="container">
 <div id="header">
 <h1>mer<span class="bounce">u</span>maru</h1>
@@ -135,5 +116,46 @@ a.appendChild(img); a.appendChild(s); box.appendChild(a);
 });
 </script>
 <script src="site.js"></script>
+<script>
+/* Bobby pops up on random dark spots every few seconds */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SRC="bobby.webp", SHOW=2600, GAP_MIN=3500, GAP_MAX=8000, SIZE=90;
+  function darkAt(x,y){
+    var el=document.elementFromPoint(x,y);
+    while(el){
+      var m=getComputedStyle(el).backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+      if(m && (m[4]===undefined || +m[4]>0.3)){
+        return (0.299*+m[1]+0.587*+m[2]+0.114*+m[3]) < 70;
+      }
+      el=el.parentElement;
+    }
+    return true;
+  }
+  function spot(){
+    var h=SIZE/2+10;
+    for(var i=0;i<25;i++){
+      var x=h+Math.random()*(innerWidth-2*h), y=h+Math.random()*(innerHeight-2*h);
+      if(darkAt(x,y)&&darkAt(x-h+5,y)&&darkAt(x+h-5,y)&&darkAt(x,y-h+5)&&darkAt(x,y+h-5))
+        return {x:x,y:y};
+    }
+    return null;
+  }
+  function pop(){
+    var p=spot();
+    if(p){
+      var img=document.createElement('img');
+      img.src=SRC+'?r='+Math.random(); img.className='bobby-pop'; img.alt='';
+      img.style.left=(p.x+scrollX-SIZE/2)+'px';
+      img.style.top =(p.y+scrollY-SIZE/2)+'px';
+      document.body.appendChild(img);
+      requestAnimationFrame(function(){ img.style.opacity=.9; });
+      setTimeout(function(){ img.style.opacity=0; setTimeout(function(){img.remove();},450); }, SHOW);
+    }
+    setTimeout(pop, GAP_MIN+Math.random()*(GAP_MAX-GAP_MIN));
+  }
+  setTimeout(pop, 1500);
+})();
+</script>
 </body>
 </html>
