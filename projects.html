@@ -26,14 +26,15 @@
         <a href="projects.html" class="here">Overview</a>
         <a href="animations.html">Animations</a>
         <a href="games.html">Games</a>
+        <a href="#lab">Lab</a>
     </div>
 
     <div id="content">
-        <p>Everything I make ends up in one of these two drawers. Pick one!</p>
+        <p>Most of what I make fits into one of these corners. Pick whichever sounds interesting.</p>
         <div class="card-grid">
             <a class="card" href="animations.html">
                 <b>&#9654; Animations</b>
-                Short 3D animations, render experiments and little loops, pulled straight from my YouTube channel.
+                Short 3D animations, render tests and small loops from my YouTube channel.
                 <br><small>updates automatically whenever I upload</small>
             </a>
             <a class="card" href="games.html">
@@ -47,6 +48,17 @@
                 <br><small>education only, credit required</small>
             </a>
         </div>
+
+        <section class="retro-box" id="lab" style="margin-top:26px;">
+            <h2>Lab</h2>
+            <p>I know, “homelab” often means a room full of serious hardware. Mine is a lot smaller. I like the idea of having my own server, but I can’t afford a stack of mini PCs or proper servers. I’m making do with the boards I have.</p>
+            <p>Right now that’s a Raspberry Pi 3, two 4 GB Raspberry Pi 4s, and two Variscite DART boards with development kits and 3 GB RAM each. The DARTs aren’t particularly powerful, but they have PCI connectors. I’m hoping to use those to connect hard drives for a small NAS.</p>
+            <p>I’m also looking for an inexpensive router and a decent switch. So far I’ve been using an older AirPort Express, and the network is all 1 Gb Ethernet. Since I travel between continents a lot, the whole setup needs to fit in a compact rack. I went with DeskPi’s 7-inch RackMate TT. It costs more than I’d like, but it’s well made and there aren’t many 7-inch rack options.</p>
+            <p>I mostly run containers for Kitsu, Jellyfin and NAS services. That list changes as I try things out. I’m also building a small render farm around a render engine I’m writing myself. It targets Maya 7 and, hopefully, newer versions too. Feature-wise, I’m aiming for something in the neighborhood of RenderMan 12.5, with native ARM support and RISC-V as a future goal.</p>
+            <p>This is a solo project I’m building because I’m curious. It has bugs and odd little quirks, and that means plenty of tinkering. I haven’t released it, though I might if enough people are interested. For now, it helps me render animations fairly cheaply without taking up much space. I’d like to add more capable render nodes eventually. Raspberry Pis were never built for rendering.</p>
+            <p>Power has been one of the hardest parts. I’d like to run everything from USB-C Power Delivery and leave room to expand, which probably means a 500 W UGREEN GaN charger. I haven’t bought one yet. I also have two 4 TB, 3.5-inch NAS drives that need external power, and I haven’t found a good way to run them from USB-C.</p>
+            <p>The whole lab is managed from an old Panasonic Let’s Note CF-SZ6 running Rocky Linux with the MATE desktop. I’m a sucker for IRIX and SGI, so I’ve been adapting the desktop environment and apps in that direction. I may put those tweaks on another project page, and perhaps package them for Git if anyone else is interested.</p>
+        </section>
 
         <div class="retro-box" style="margin-top:26px;">
             <h3>More of my art</h3>
