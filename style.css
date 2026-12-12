@@ -26,6 +26,37 @@ body {
     position: relative;
 }
 
+/* Let both decorative WebPs play their native loops in the header. */
+@media (prefers-reduced-motion: no-preference) {
+    #header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 6px;
+    }
+
+    #header::before,
+    #header::after {
+        content: "";
+        width: 100%;
+        height: 52px;
+        justify-self: center;
+        background: center / contain no-repeat;
+        image-rendering: pixelated;
+        pointer-events: none;
+    }
+
+    #header::before {
+        max-width: 70px;
+        background-image: url("cat-idle-alpha.webp");
+    }
+
+    #header::after {
+        max-width: 60px;
+        background-image: url("bobby-blob.webp");
+    }
+}
+
 #header h1 {
     margin: 0;
     font-size: 52px;
