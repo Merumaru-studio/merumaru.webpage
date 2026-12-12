@@ -24,7 +24,7 @@ var GOATCOUNTER = "merumaru";
                     counter.textContent = String(d.count).replace(/\D/g, "").padStart(6, "0");
                 })
                 .catch(function () {
-                    counter.innerHTML = '<img alt="visitors" src="' + base + '/counter/TOTAL.svg?no_branding=1">';
+                    counter.textContent = 'Counter unavailable';
                 });
         }
     } else if (counter) {
