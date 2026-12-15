@@ -28,6 +28,7 @@ jobs:
         run: |
           mkdir _site
           cp *.html *.css *.js *.json *.ico _site/ 2>/dev/null || true
+          cp -R attic _site/
           # Point search engines at merumaru.com, not the mirror
           for f in _site/*.html; do
             page=$(basename "$f")
