@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>merumaru - Animations</title>
+    <title>marudesu - Animations</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="marulogo1.ico" type="image/x-icon">
     <style>
@@ -63,7 +63,7 @@
         <a href="games.html">Games</a>
     </div>
 
-    <marquee scrollamount="3" id="ticker">Loading the reel from the merumaru channel... || all frames drawn by human hands ||</marquee>
+    <marquee scrollamount="3" id="ticker">Loading my latest animations from YouTube... || all frames drawn by human hands ||</marquee>
 
     <div id="content">
         <div id="reel-head">
@@ -82,7 +82,7 @@
                 <b>More on the channel</b>
                 <small>New shorts appear here automatically, straight from the uploads feed.</small>
             </div>
-            <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">@merumaru-animation</a>
+            <a href="https://www.youtube.com/@merumaru-animation" target="_blank" rel="noopener">My YouTube channel</a>
         </div>
     </div>
 
@@ -94,7 +94,7 @@
             <a href="https://github.com/Merumaru-studio/merumaru.webpage" target="_blank" rel="noopener">GitHub</a>
         </p>
         <div class="buttons88">
-            <a class="b88 a" href="index.html">merumaru<br>studio</a>
+            <a class="b88 a" href="index.html">marudesu<br>studio</a>
             <span class="b88 c">NO AI ART<br>IN HERE</span>
             <span class="b88 b">MAYA 7 +<br>RENDERMAN</span>
             <a class="b88 e" href="https://maru-animation.neocities.org/">also on<br>NEOCITIES</a>
@@ -102,7 +102,7 @@
         </div>
         <p>You are visitor number: <span class="hit-counter" data-live>000000</span></p>
         <p>Animations served: <span class="hit-counter" id="counter">000000</span></p>
-        <p>&copy; 2026 merumaru &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
+        <p>&copy; 2026 marudesu &middot; a one-person studio by Malte. Best viewed in 800x600 resolution.</p>
     </div>
 </div>
 <script src="videos.js"></script>
@@ -131,7 +131,7 @@ function render(items) {
             '<div class="reel-meta"></div>';
         card.querySelector("iframe").title = title;
         card.querySelector(".reel-title").textContent = title;
-        card.querySelector(".reel-meta").textContent = (v.date ? v.date.slice(0, 10) : "merumaru") + "  \u00b7  no." + String(items.length - i).padStart(2, "0");
+        card.querySelector(".reel-meta").textContent = (v.date ? v.date.slice(0, 10) : "marudesu") + "  \u00b7  no." + String(items.length - i).padStart(2, "0");
         reel.appendChild(card);
     });
     document.getElementById("counter").textContent = String(items.length).padStart(6, "0");
