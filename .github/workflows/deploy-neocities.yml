@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir _site
           cp *.html *.css *.js *.json *.ico _site/ 2>/dev/null || true
+          cp cat-idle-alpha.webp bobby-blob.webp _site/
           cp -R attic _site/
           site="https://merumaru-studio.github.io/merumaru.webpage"
           if [ -s CNAME ]; then
