@@ -400,3 +400,51 @@ blockquote { border-left: 3px solid #005588; margin: 15px 0; padding: 5px 15px; 
 @media (prefers-reduced-motion: reduce) {
     .construction-sign::before, .construction-sign::after { animation: none; }
 }
+
+/* My Attic uses the regular asset grid. Each scan keeps its paper size. */
+#sketchbook { align-items: center; margin-bottom: 24px; }
+#sketchbook a { min-width: 0; cursor: zoom-in; }
+#sketchbook a:focus-visible { outline: 2px solid #ffcc00; }
+#sketchbook img { display: block; width: 100%; height: auto; }
+
+#viewer {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: calc(100vw - 16px);
+    max-height: calc(100% - 16px);
+    background: #111;
+    border: 2px outset #0077bb;
+    color: #e0e0e0;
+    padding: 8px;
+}
+#viewer::backdrop { background: rgba(0, 0, 0, .88); }
+#viewer img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+#viewer .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+#viewer .btn { font-family: inherit; margin: 0; cursor: pointer; }
+#viewer #position { font-family: "Courier New", monospace; color: #ffcc00; }
+body:has(#viewer[open]) { overflow: hidden; }
+@media (max-width: 460px) {
+    #sketchbook { gap: 10px; }
+    #sketchbook a { padding: 3px; }
+    #viewer .controls { gap: 7px; }
+    #viewer .btn { padding: 6px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #sketchbook a { transition: none; transform: none; }
+}
